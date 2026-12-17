@@ -8,9 +8,9 @@
       "bytes": 4989
     },
     "app.js": {
-      "sourceSha256": "6ddef49a55c104a2a7f2d0f67c1ac06396db5776e1b4010f2439f6ef9655d93f",
-      "sha256": "2acabed3d63a2683512a34cfeeba43a8539002f24524182cb57aa4dfffce282e",
-      "bytes": 37258
+      "sourceSha256": "2fa49aa0279d5aa10af7d1667767c49171e0ab3d0401c78c6ef8e0355b219d0f",
+      "sha256": "2fa49aa0279d5aa10af7d1667767c49171e0ab3d0401c78c6ef8e0355b219d0f",
+      "bytes": 36715
     },
     "compat.js": {
       "sourceSha256": "a2897f71d9c1ed191c46fdba26a638bbb7f42dcd06d0dee52e215ec9cd108589",
@@ -78,14 +78,9 @@
       "bytes": 1342
     },
     "index.html": {
-      "sourceSha256": "dbdfa1ba53cac62b95e52c4b85dea042714a28b128bd6877c1f1157c5be14383",
-      "sha256": "59b3f132d1414f8ab36ccaf39223d3839206e171556dda6ddcddd080ac0bb825",
-      "bytes": 15821
-    },
-    "module-update.js": {
-      "sourceSha256": "134cb02b86dedc29b100a8e19a8089420ce07bdec65a51153db856a151b8172c",
-      "sha256": "0468a745429a61af58000cdf9d7247345fcd3ca9cd0e5fe12039edf3991480aa",
-      "bytes": 4225
+      "sourceSha256": "17a4e29734db115f7232e51faa8df1056d506b3c745a9abc93ae36ac2c2b496d",
+      "sha256": "17a4e29734db115f7232e51faa8df1056d506b3c745a9abc93ae36ac2c2b496d",
+      "bytes": 14852
     },
     "sodium.js": {
       "sourceSha256": "1419e10cb7765aed5e8c924ff48137753df2d80e24c8e49415c95aaa13b99561",
@@ -93,9 +88,9 @@
       "bytes": 748912
     },
     "style.css": {
-      "sourceSha256": "787c402f7b31ff7d6f0c542320f5534840217d7f63df2d75616c49c11759e0ee",
-      "sha256": "971d850847ea4d6bb76d52602173ab7ec0698e7f4ad810407894c0a252be5ef4",
-      "bytes": 12317
+      "sourceSha256": "daca71494c2654fd123a69feba47fbab48b8d7aac6edc73c88ebf4fd2261879e",
+      "sha256": "daca71494c2654fd123a69feba47fbab48b8d7aac6edc73c88ebf4fd2261879e",
+      "bytes": 11626
     }
   }
 }

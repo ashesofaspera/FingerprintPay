@@ -143,5 +143,4 @@ public final class Config {
     }
     public String getSkipVersion() { try { return read().getJSONObject("globals").optString(skipKey(), ""); } catch (Exception ignored) { return ""; } }
     public void setLicenseAgree(boolean value) { set("license_agree", value); }
-    public boolean isAutoUpdate() { return option("auto_update", true); }
 }

@@ -45,7 +45,7 @@ androidComponents.onVariants(androidComponents.selector().all()) { variant ->
                 versionCode: moduleVersionCode.toString(),
                 author: moduleAuthor,
                 description: moduleDescription,
-                updateJson: moduleUpdateJson,
+                updateJson: '',
         ]
         inputs.properties(metadata)
 
@@ -69,6 +69,8 @@ androidComponents.onVariants(androidComponents.selector().all()) { variant ->
             into 'bin'
         }
         doLast {
+            def moduleProp = file("$magiskDir/module.prop")
+            moduleProp.text = moduleProp.readLines().findAll { !it.startsWith("updateJson=") }.join("\n") + "\n"
             def manifest = new groovy.json.JsonSlurper().parse(file("$magiskDir/payload-manifest.json"))
             def worker = file("$magiskDir/worker.jar")
             def expected = manifest.find { it.name == 'worker.jar' }

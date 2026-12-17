@@ -58,7 +58,7 @@ public final class ConfigContract {
         return new JSONObject().put("ok", true).put("record", new JSONObject(settings.getJSONObject("secret").toString()));
     }
     public static boolean global(String key) {
-        return "show_icon".equals(key) || "license_agree".equals(key) || "auto_update".equals(key)
+        return "show_icon".equals(key) || "license_agree".equals(key)
                 || "skip_xposed".equals(key) || "skip_zygisk".equals(key);
     }
     public static JSONObject defaults() throws Exception {

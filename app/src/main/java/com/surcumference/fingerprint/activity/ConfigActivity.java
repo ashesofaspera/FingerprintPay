@@ -19,17 +19,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.surcumference.fingerprint.Constant;
-import com.surcumference.fingerprint.BuildConfig;
-import com.surcumference.fingerprint.bean.PluginType;
-import com.surcumference.fingerprint.network.update.UpdateFactory;
 import com.surcumference.fingerprint.storage.ConfigStores;
 import org.json.JSONObject;
 
 @androidx.annotation.Keep
 public class ConfigActivity extends Activity {
-    public static final String ACTION_CHECK_UPDATES = BuildConfig.APPLICATION_ID + ".action.CHECK_UPDATES";
-    public static final String EXTRA_UPDATE_BACKEND = "update_backend";
-    public static final String EXTRA_UPDATE_VERSION = "update_version";
     private WebView web;
     private volatile float statusBarInset;
     private volatile boolean resumed, windowFocused;
@@ -86,19 +80,9 @@ public class ConfigActivity extends Activity {
         web.evaluateJavascript("window.dispatchEvent(new Event('fingerprint-insets'));", null);
     }
     private void openProjectLink(String url) {
-        if (!Constant.PROJECT_URL.equals(url) && !Constant.PROJECT_URL_GITEE.equals(url)
-                && !Constant.DOWNLOAD_CENTER_URL.equals(url)) return;
+        if (!Constant.PROJECT_URL.equals(url) && !Constant.PROJECT_URL_GITEE.equals(url)) return;
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE)); }
         catch (ActivityNotFoundException error) { Toast.makeText(this, "未找到可打开链接的应用", Toast.LENGTH_SHORT).show(); }
-    }
-    protected void checkForUpdates() {
-        Intent intent = getIntent();
-        PluginType type = ACTION_CHECK_UPDATES.equals(intent.getAction())
-                && PluginType.Zygisk.name().equals(intent.getStringExtra(EXTRA_UPDATE_BACKEND))
-                ? PluginType.Zygisk : PluginType.Xposed;
-        String version = type == PluginType.Zygisk ? intent.getStringExtra(EXTRA_UPDATE_VERSION) : null;
-        if (version == null || version.length() > 80 || !version.matches("v?\\d+(?:\\.\\d+)+(?:[-+][A-Za-z0-9._-]+)?")) version = BuildConfig.VERSION_NAME;
-        UpdateFactory.doUpdateCheck(this, false, true, type, version);
     }
     @Override public void onResume() {
         super.onResume();
@@ -141,10 +125,6 @@ public class ConfigActivity extends Activity {
         @JavascriptInterface public boolean isForeground() { return resumed && windowFocused; }
         @JavascriptInterface public void passwordFlowActive(boolean enabled) { runOnUiThread(() -> setPasswordFlowActive(enabled)); }
         @JavascriptInterface public float statusBarInset() { return statusBarInset; }
-        @JavascriptInterface public String checkUpdates() {
-            runOnUiThread(() -> checkForUpdates());
-            return "{\"ok\":true}";
-        }
         @JavascriptInterface public int androidUser() { return android.os.Process.myUid() / 100000; }
         @JavascriptInterface public int androidSdk() { return android.os.Build.VERSION.SDK_INT; }
         @JavascriptInterface public String sealPassword(String pkg, int user, long version, String password) {
