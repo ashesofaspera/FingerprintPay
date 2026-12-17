@@ -32,7 +32,7 @@ public final class RuntimeSettings {
                 throw new SecurityException("Settings owner mismatch");
         } else {
             JSONObject apps = new JSONObject(), globals = new JSONObject().put("license_agree", false)
-                    .put("auto_update", false).put("show_icon", true);
+                    .put("show_icon", true);
             document = new JSONObject().put("schema", 1).put("backend", owner.backend.name()).put("uid", owner.uid)
                     .put("revision", 0).put("apps", apps).put("globals", globals);
             save(document);

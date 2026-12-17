@@ -34,30 +34,12 @@ public class Lang {
 
     static {
         STRINGS.put(R.string.app_name, tr("指纹支付", "指纹支付", "Fingerprint Pay"));
-        STRINGS.put(R.id.found_new_version, tr("发现新版本", "發現新版本 ", "New version: "));
-        STRINGS.put(R.id.skip_this_version, tr("跳过这个版本", "跳過這個版本 ", "Skip"));
         STRINGS.put(R.id.cancel, tr("取消", "取消", "Cancel"));
-        STRINGS.put(R.id.goto_update_page, tr("前往更新页", "前往更新頁 ", "Update page"));
-        STRINGS.put(R.id.update_now, tr("立即更新", "立即更新 ", "UPDATE"));
-        STRINGS.put(R.id.module_update_note, tr("请在 Root 管理器的模块列表中找到指纹支付，使用模块的更新按钮下载并安装。安装完成后重启手机生效。",
-                "請在 Root 管理器的模組清單中找到指紋支付，使用模組的更新按鈕下載並安裝。安裝完成後重新啟動手機生效。",
-                "Find Fingerprint Pay in your Root manager's module list and use its Update button to download and install. Restart your phone after installation."));
-        STRINGS.put(R.id.root_manager_missing, tr("未找到 Root 管理器，请打开你使用的 Root 管理器更新指纹支付模块。",
-                "未找到 Root 管理器，請開啟你使用的 Root 管理器更新指紋支付模組。",
-                "No Root manager was found. Open your Root manager to update the Fingerprint Pay module."));
-        STRINGS.put(R.id.update_failed, tr("更新未完成", "更新未完成", "Update incomplete"));
-        STRINGS.put(R.id.open_root_manager, tr("打开 Root 管理器", "開啟 Root 管理器", "Open Root manager"));
-        STRINGS.put(R.id.downloading, tr("下载中", "下載中", "Downloading"));
-        STRINGS.put(R.id.download_title_failed, tr("下载出错", "下載出錯", "Download failed"));
         STRINGS.put(R.id.ok, tr("确定", "确定", "OK"));
         STRINGS.put(R.id.fingerprint_verification, tr("请验证指纹", "請驗證指紋", "Fingerprint verification"));
         STRINGS.put(R.id.qq_payview_fingerprint_title, tr("请验证指纹", "請驗證指紋", "Verify fingerprint"));
         STRINGS.put(R.id.qq_payview_password_switch_text, tr("使用密码", "使用密碼", "Password"));
         STRINGS.put(R.id.qq_payview_fingerprint_switch_text, tr("使用指纹", "使用指紋", "Fingerprint"));
-        STRINGS.put(R.id.update_time, tr("更新日期", "更新日期", "Update time"));
-        STRINGS.put(R.id.toast_checking_update, tr("正在检查更新", "正在檢查更新", "Checking"));
-        STRINGS.put(R.id.toast_no_update, tr("已经是最新版本了", "暫無更新", "You already have the latest version"));
-        STRINGS.put(R.id.toast_check_update_fail_net_err, tr("网络错误, 检查更新失败", "網絡錯誤, 檢查更新失敗", "Network error"));
         STRINGS.put(R.id.toast_fingerprint_not_match, tr("指纹识别失败", "指紋識別失敗", "Fingerprint NOT MATCH"));
         STRINGS.put(R.id.toast_fingerprint_retry_ended, tr("多次尝试错误，请使用密码输入", "多次嘗試錯誤，請使用密碼輸入", "Too many incorrect verification attempts, switch to password verification"));
         STRINGS.put(R.id.toast_fingerprint_failed, tr("指纹验证未完成，请使用密码输入", "指紋驗證未完成，請使用密碼輸入", "Fingerprint verification did not complete, enter your password"));
