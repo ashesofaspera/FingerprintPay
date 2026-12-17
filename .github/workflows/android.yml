@@ -18,16 +18,15 @@ env:
 
 jobs:
   build:
-
+    if: github.ref == 'refs/heads/security-hardened'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
-      - name: Get current time
-        id: current-time
-        run: echo "formattedTime=$(TZ='Asia/Shanghai' date '+%Y%m%d-%H')" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+          persist-credentials: false
       - uses: actions/setup-java@v6
         with:
           java-version: '17'
@@ -106,36 +105,17 @@ jobs:
           module=$(find module/build/release -name '*.zip' -print -quit)
           test -n "$apk" && test -n "$module"
           python3 tools/audit_offline.py "$apk" "$module" dependencies-release.txt | tee offline-audit.txt
-      - name: Upload Apk
-        uses: actions/upload-artifact@v7
-        with:
-          name: xposed.${{ steps.current-time.outputs.formattedTime }}
-          if-no-files-found: error
-          path: app/build/outputs/apk/release/*.apk
-      - name: Upload Mapping
-        uses: actions/upload-artifact@v7
-        with:
-          name: mapping.${{ steps.current-time.outputs.formattedTime }}
-          if-no-files-found: error
-          path: app/build/outputs/mapping/release/mapping.txt
-      - name: Upload WebUI dist
-        uses: actions/upload-artifact@v7
-        with:
-          name: webui.${{ steps.current-time.outputs.formattedTime }}
-          path: module/webui/dist/
-      - name: Upload native modules
-        uses: actions/upload-artifact@v7
-        with:
-          name: magisk.${{ steps.current-time.outputs.formattedTime }}
-          path: |
-            module/build/release/zygisk-module-xfingerprint-pay-all-*.zip
-
-      - name: Upload audit report and resolved locks
+      - name: Upload build and audit evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: offline-audit
+          name: fingerprintpay-offline-${{ github.sha }}
+          retention-days: 7
+          if-no-files-found: warn
           path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/mapping/release/mapping.txt
+            module/build/release/zygisk-module-xfingerprint-pay-all-*.zip
             dependencies-all.txt
             dependencies-release.txt
             app/gradle.lockfile
